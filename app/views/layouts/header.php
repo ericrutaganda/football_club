@@ -11,7 +11,7 @@ $styleVersion=filemtime(__DIR__ . '/../../../public/css/style.css');
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($title ?? APP_NAME) ?> | <?= e(APP_NAME) ?></title><link rel="stylesheet" href="public/css/style.css?v=<?= e((string)$styleVersion) ?>"></head><body>
 <?php if($loggedIn): ?>
 <aside class="sidebar">
-    <a class="brand" href="index.php?route=dashboard"><span class="brand-mark">FC</span><span>Club Manager<small>TEAM OPERATIONS</small></span></a>
+    <a class="brand" href="index.php?route=dashboard"><span class="brand-mark">FC</span><span>Club Manager</span></a>
     <nav aria-label="Main navigation">
         <a class="<?= $routeIsActive('dashboard') ? 'active' : '' ?>" href="index.php?route=dashboard">Dashboard</a>
         <a class="<?= $routeIsActive('players') ? 'active' : '' ?>" href="index.php?route=players">Players</a>
@@ -27,7 +27,7 @@ $styleVersion=filemtime(__DIR__ . '/../../../public/css/style.css');
 </aside>
 <main class="main">
     <header class="topbar">
-        <div><span class="eyebrow">FOOTBALL CLUB / OPERATIONS</span><h1><?= e($title ?? '') ?></h1></div>
+        <div><h1><?= e($title ?? '') ?></h1></div>
         <span class="user-pill"><span class="role-indicator"></span><?= e(ucfirst((string)$_SESSION['user']['role'])) ?></span>
     </header>
 <?php if($m=flash('success')): ?><div class="alert success"><?= e($m) ?></div><?php endif; ?><?php if($m=flash('error')): ?><div class="alert danger"><?= e($m) ?></div><?php endif; ?>

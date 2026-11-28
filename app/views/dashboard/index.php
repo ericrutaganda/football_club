@@ -1,17 +1,17 @@
 <?php
 $dashboardStats = $isManager
     ? [
-        ['label'=>'Squad players','value'=>$stats['players'],'note'=>'Registered players'],
-        ['label'=>'Staff members','value'=>$stats['staff'],'note'=>'Staff accounts'],
-        ['label'=>'Upcoming matches','value'=>$stats['upcoming'],'note'=>'Scheduled fixtures'],
-        ['label'=>'Completed matches','value'=>$stats['completed'],'note'=>'Results recorded'],
-        ['label'=>'Training sessions','value'=>$stats['trainings'],'note'=>'All sessions']
+        ['label'=>'Players','value'=>$stats['players']],
+        ['label'=>'Staff','value'=>$stats['staff']],
+        ['label'=>'Upcoming matches','value'=>$stats['upcoming']],
+        ['label'=>'Completed matches','value'=>$stats['completed']],
+        ['label'=>'Training sessions','value'=>$stats['trainings']]
     ]
     : [
-        ['label'=>'Squad players','value'=>$stats['players'],'note'=>'Players on the roster'],
-        ['label'=>'Upcoming matches','value'=>$stats['upcoming'],'note'=>'Next fixtures'],
-        ['label'=>'Completed matches','value'=>$stats['completed'],'note'=>'Results recorded'],
-        ['label'=>'Upcoming training','value'=>$stats['upcomingTrainings'],'note'=>'Sessions scheduled']
+        ['label'=>'Players','value'=>$stats['players']],
+        ['label'=>'Upcoming matches','value'=>$stats['upcoming']],
+        ['label'=>'Completed matches','value'=>$stats['completed']],
+        ['label'=>'Upcoming training','value'=>$stats['upcomingTrainings']]
     ];
 ?>
 <?php if(!$isManager): ?>
@@ -28,39 +28,24 @@ $dashboardStats = $isManager
     </section>
 <?php endif; ?>
 
-<section class="quick-actions" aria-label="<?= $isManager ? 'Manager shortcuts' : 'Staff shortcuts' ?>">
+<nav class="dashboard-actions" aria-label="<?= $isManager ? 'Manager actions' : 'Staff links' ?>">
     <?php if($isManager): ?>
-        <a class="action-card" href="index.php?route=users">
-            <span class="action-label">PEOPLE</span><strong>Manage staff</strong><span>Update staff accounts and access</span>
-        </a>
-        <a class="action-card" href="index.php?route=players/form">
-            <span class="action-label">SQUAD</span><strong>Add a player</strong><span>Keep the player roster up to date</span>
-        </a>
-        <a class="action-card" href="index.php?route=matches/form">
-            <span class="action-label">FIXTURES</span><strong>Schedule a match</strong><span>Plan the club's next fixture</span>
-        </a>
-        <a class="action-card" href="index.php?route=trainings/form">
-            <span class="action-label">DEVELOPMENT</span><strong>Add training</strong><span>Set the next team session</span>
-        </a>
+        <a class="dashboard-action" href="index.php?route=users">Staff accounts</a>
+        <a class="dashboard-action" href="index.php?route=players/form"><span aria-hidden="true">+</span>Add player</a>
+        <a class="dashboard-action" href="index.php?route=matches/form"><span aria-hidden="true">+</span>Schedule match</a>
+        <a class="dashboard-action" href="index.php?route=trainings/form"><span aria-hidden="true">+</span>Schedule training</a>
     <?php else: ?>
-        <a class="action-card" href="index.php?route=players">
-            <span class="action-label">SQUAD</span><strong>View players</strong><span>Browse the team roster</span>
-        </a>
-        <a class="action-card" href="index.php?route=matches">
-            <span class="action-label">FIXTURES</span><strong>View matches</strong><span>Check upcoming and past results</span>
-        </a>
-        <a class="action-card" href="index.php?route=trainings">
-            <span class="action-label">DEVELOPMENT</span><strong>Training schedule</strong><span>Review sessions and record attendance</span>
-        </a>
+        <a class="dashboard-action" href="index.php?route=players">Player roster</a>
+        <a class="dashboard-action" href="index.php?route=matches">Match schedule</a>
+        <a class="dashboard-action" href="index.php?route=trainings">Training schedule</a>
     <?php endif; ?>
-</section>
+</nav>
 
 <section class="stats-grid" aria-label="Club statistics">
     <?php foreach($dashboardStats as $stat): ?>
         <article class="stat-card">
             <span class="stat-label"><?= e($stat['label']) ?></span>
             <strong><?= e($stat['value']) ?></strong>
-            <span class="stat-note"><?= e($stat['note']) ?></span>
         </article>
     <?php endforeach; ?>
 </section>
@@ -68,7 +53,7 @@ $dashboardStats = $isManager
 <div class="dashboard-columns<?= $isManager ? ' dashboard-columns-manager' : '' ?>">
     <section class="panel">
         <div class="panel-head">
-            <div><span class="eyebrow">FIXTURES</span><h2>Upcoming matches</h2></div>
+            <div><h2>Upcoming matches</h2></div>
             <a class="text-link" href="index.php?route=matches">View all matches</a>
         </div>
         <?php if(!$upcoming): ?>
@@ -95,7 +80,7 @@ $dashboardStats = $isManager
     <?php if(!$isManager): ?>
         <section class="panel">
             <div class="panel-head">
-                <div><span class="eyebrow">TEAM DEVELOPMENT</span><h2>Next training sessions</h2></div>
+                <div><h2>Next training sessions</h2></div>
                 <a class="text-link" href="index.php?route=trainings">Full schedule</a>
             </div>
             <?php if(!$upcomingTrainings): ?>

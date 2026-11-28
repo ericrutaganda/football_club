@@ -106,15 +106,6 @@ textarea {
     letter-spacing: 0.02em;
 }
 
-.brand small {
-    display: block;
-    margin-top: 3px;
-    color: #9eb4a8;
-    font-size: 9px;
-    font-weight: 650;
-    letter-spacing: 0.12em;
-}
-
 .sidebar nav {
     display: grid;
     gap: 5px;
@@ -281,49 +272,39 @@ textarea {
     font-weight: 650;
 }
 
-.quick-actions {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-    gap: 12px;
-    margin-bottom: 22px;
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 3px 0 20px;
 }
 
-.action-card {
-    display: grid;
-    min-height: 112px;
-    align-content: start;
-    gap: 5px;
-    padding: 15px 17px;
-    border: 1px solid var(--line);
-    border-radius: 11px;
+.dashboard-action {
+    display: inline-flex;
+    min-height: 39px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid #d5dfd9;
+    border-radius: 7px;
     background: #fff;
-    color: var(--ink);
-    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    color: #31443a;
+    font-size: 12px;
+    font-weight: 650;
+    transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.action-card:hover {
-    transform: translateY(-2px);
-    border-color: #a8d1b8;
-    box-shadow: 0 8px 22px #1b483010;
-    color: var(--ink);
+.dashboard-action:hover {
+    border-color: #98b7a3;
+    background: #f8fbf9;
+    color: var(--green-dark);
 }
 
-.action-label {
+.dashboard-action span {
     color: var(--green);
-    font-size: 9px;
-    font-weight: 750;
-    letter-spacing: 0.13em;
-}
-
-.action-card strong {
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.action-card > span:last-child {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.45;
+    font-size: 16px;
+    font-weight: 450;
+    line-height: 1;
 }
 
 .stats-grid {
@@ -343,7 +324,7 @@ textarea {
 
 .stat-card {
     display: grid;
-    min-height: 125px;
+    min-height: 102px;
     align-content: start;
     gap: 5px;
     padding: 16px 18px;
@@ -361,11 +342,6 @@ textarea {
     font-weight: 750;
     letter-spacing: -0.055em;
     line-height: 1.2;
-}
-
-.stat-note {
-    color: #8a9690;
-    font-size: 11px;
 }
 
 .dashboard-columns {
@@ -810,10 +786,6 @@ tbody tr:last-child td {
         font-size: 23px;
     }
 
-    .topbar .eyebrow {
-        font-size: 8px;
-    }
-
     .user-pill {
         padding: 7px 9px;
         font-size: 10px;
@@ -836,16 +808,6 @@ tbody tr:last-child td {
         gap: 10px;
         padding: 0;
         border: 0;
-    }
-
-    .quick-actions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-    }
-
-    .action-card {
-        min-height: 104px;
-        padding: 12px;
     }
 
     .stats-grid {
@@ -887,14 +849,6 @@ tbody tr:last-child td {
 }
 
 @media (max-width: 380px) {
-    .quick-actions {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .action-card {
-        min-height: 88px;
-    }
-
     .auth-card {
         padding: 27px 22px;
     }
