@@ -6,8 +6,9 @@ $routeIsActive=static function(string $section) use ($currentRoute): bool {
         ? $currentRoute === 'dashboard'
         : str_starts_with($currentRoute,$section);
 };
+$styleVersion=filemtime(__DIR__ . '/../../../public/css/style.css');
 ?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($title ?? APP_NAME) ?> | <?= e(APP_NAME) ?></title><link rel="stylesheet" href="public/css/style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($title ?? APP_NAME) ?> | <?= e(APP_NAME) ?></title><link rel="stylesheet" href="public/css/style.css?v=<?= e((string)$styleVersion) ?>"></head><body>
 <?php if($loggedIn): ?>
 <aside class="sidebar">
     <a class="brand" href="index.php?route=dashboard"><span class="brand-mark">FC</span><span>Club Manager<small>TEAM OPERATIONS</small></span></a>
