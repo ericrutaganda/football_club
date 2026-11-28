@@ -36,7 +36,7 @@ For an existing installation, run the installer once to migrate the role, accoun
 - Manager-only create, update and delete for players, matches and training sessions. Staff have read-only access to these directories and can record attendance.
 - Player search and position filter; match search and status filter; training and staff search.
 - Match scores/results and scheduled/completed/cancelled status.
-- Dashboard totals, upcoming matches and a recent activity feed.
+- Role-specific dashboards: managers see club totals, management shortcuts and recent activity; staff see squad and fixture totals, read-only shortcuts and upcoming training sessions.
 - Prepared PDO statements, server-side validation, escaped output and role checks in controllers (not only hidden UI controls).
 - Responsive football-themed interface using the project's local CSS and JavaScript.
 

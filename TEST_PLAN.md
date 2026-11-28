@@ -18,7 +18,7 @@ Run against a disposable `football_club` database after installation. Create one
 | 12 | Submit a negative or non-integer attendance count, partial match scores, or invalid date. | Server rejects invalid input and leaves stored data unchanged. |
 | 13 | Submit any management form without a valid CSRF token. | Request is rejected with HTTP 419 and no database change. |
 | 14 | Add/update/delete a player, match, training session or staff account. | Dashboard activity feed shows the actor, action and time. |
-| 15 | Open the app at desktop, tablet and mobile viewport widths. | Navigation, forms, alerts, cards and horizontally scrollable tables remain usable. |
+| 15 | Sign in as manager and staff at desktop, tablet and mobile viewport widths; follow each dashboard shortcut. | Manager sees management shortcuts, club totals and activity; staff sees read-only shortcuts and upcoming training. Navigation and cards remain usable without page overflow; tables scroll horizontally when needed. |
 | 16 | Run the installer against an existing database with legacy `admin` roles and no account status column. | Role is migrated to `manager`; status/focus/attendance/activity columns are available; a one-time replacement manager password is generated. |
 | 17 | Run the installer with `DB_NAME` set to a database that does not exist. | Installer creates the database, all application tables and the initial manager with a generated one-time password. |
 | 18 | Use Delete on a staff row and inspect the row in MySQL. | The table shows the account as inactive, login is denied, and the database row remains present. |
