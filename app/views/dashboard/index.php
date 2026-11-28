@@ -14,19 +14,19 @@ $dashboardStats = $isManager
         ['label'=>'Upcoming training','value'=>$stats['upcomingTrainings'],'note'=>'Sessions scheduled']
     ];
 ?>
-<section class="dashboard-intro">
-    <div>
-        <?php if(!$isManager): ?><span class="eyebrow">STAFF WORKSPACE</span><?php endif; ?>
-        <h2><?= $isManager ? 'Run the club with clarity' : 'Your team at a glance' ?></h2>
-        <p><?= $isManager
-            ? 'A clear overview of your squad, staff and upcoming club activity.'
-            : 'Keep up with the squad, fixtures and the next training sessions.' ?></p>
-    </div>
-    <div class="dashboard-date">
-        <span class="eyebrow">TODAY</span>
-        <strong><?= e(date('D, j M Y')) ?></strong>
-    </div>
-</section>
+<?php if(!$isManager): ?>
+    <section class="dashboard-intro">
+        <div>
+            <span class="eyebrow">STAFF WORKSPACE</span>
+            <h2>Your team at a glance</h2>
+            <p>Keep up with the squad, fixtures and the next training sessions.</p>
+        </div>
+        <div class="dashboard-date">
+            <span class="eyebrow">TODAY</span>
+            <strong><?= e(date('D, j M Y')) ?></strong>
+        </div>
+    </section>
+<?php endif; ?>
 
 <section class="quick-actions" aria-label="<?= $isManager ? 'Manager shortcuts' : 'Staff shortcuts' ?>">
     <?php if($isManager): ?>
