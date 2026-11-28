@@ -24,7 +24,7 @@ class PlayerController extends Controller {
         $dob=post('dob');
         $d=['full_name'=>post('full_name'),'position'=>post('position'),'jersey_no'=>filter_var($jersey,FILTER_VALIDATE_INT),'dob'=>$dob,'phone'=>post('phone'),'status'=>post('status','active')];
         $id=request_id($_POST,'id');
-        if($d['full_name']===''||strlen($d['full_name'])>150||strlen($d['phone'])>30||!in_array($d['position'],['Goalkeeper','Defender','Midfielder','Forward'],true)||$d['jersey_no']===false||$d['jersey_no']<1||!valid_date($dob)||!in_array($d['status'],['active','injured','inactive'],true)||$id===false){
+        if($d['full_name']===''||strlen($d['full_name'])>150||strlen($d['phone'])>30||!in_array($d['position'],array_merge(player_positions(),legacy_player_positions()),true)||$d['jersey_no']===false||$d['jersey_no']<1||!valid_date($dob)||!in_array($d['status'],['active','injured','inactive'],true)||$id===false){
             flash('error','Enter valid player details, including a valid date, position, status and jersey number.');
             redirect('index.php?route=players/form'.(is_int($id)?'&id='.$id:''));
         }

@@ -72,6 +72,22 @@ function staff_positions(): array {
         'Staff Member'
     ];
 }
+function player_positions(): array {
+    return [
+        'Goalkeeper',
+        'Right Back',
+        'Centre Back',
+        'Left Back',
+        'Defensive Midfielder',
+        'Central Midfielder',
+        'Left Winger',
+        'Centre Forward',
+        'Right Winger'
+    ];
+}
+function legacy_player_positions(): array {
+    return ['Defender', 'Midfielder', 'Forward'];
+}
 function valid_temporary_password(string $password): bool {
     return strlen($password) >= 8
         && strlen($password) <= 72

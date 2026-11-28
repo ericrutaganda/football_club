@@ -34,7 +34,7 @@ For an existing installation, run the installer once to migrate the role, accoun
 - Sign-in by username or email, secure `password_hash()`/`password_verify()` handling, session ID regeneration and CSRF-protected sign-out.
 - Manager-only staff account creation, editing, temporary password reset, and activation/deactivation. Positions are chosen from a dropdown; temporary passwords require at least 8 characters with uppercase, lowercase, a number, and a symbol. Delete deactivates the account while preserving its record. Deactivated users are denied login and their active sessions are expired on the next request.
 - Manager-only create, update and delete for players, matches and training sessions. Staff have read-only access to these directories and can record attendance.
-- Player search and position filter; match search and status filter; training and staff search.
+- Player search and position filters for goalkeeper, right back, centre back, left back, defensive and central midfield, left winger, centre forward and right winger. Existing broader position values remain supported for older player records.
 - Match scores/results and scheduled/completed/cancelled status.
 - Role-specific dashboards: managers see club totals and management shortcuts; staff see squad and fixture totals, read-only shortcuts and upcoming training sessions.
 - Prepared PDO statements, server-side validation, escaped output and role checks in controllers (not only hidden UI controls).

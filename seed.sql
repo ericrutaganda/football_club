@@ -3,7 +3,7 @@ SELECT 'Demo Goalkeeper', 'Goalkeeper', 1, '2000-04-12', NULL, 'active'
 WHERE NOT EXISTS (SELECT 1 FROM players WHERE full_name = 'Demo Goalkeeper');
 
 INSERT INTO players (full_name, position, jersey_no, dob, phone, status)
-SELECT 'Demo Midfielder', 'Midfielder', 8, '2002-09-05', NULL, 'active'
+SELECT 'Demo Midfielder', 'Central Midfielder', 8, '2002-09-05', NULL, 'active'
 WHERE NOT EXISTS (SELECT 1 FROM players WHERE full_name = 'Demo Midfielder');
 
 INSERT INTO matches (opponent, match_date, venue, competition, our_score, opponent_score, status)

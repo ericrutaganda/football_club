@@ -10,7 +10,7 @@ class Player {
             $conditions[] = 'full_name LIKE ?';
             $parameters[] = '%' . $search . '%';
         }
-        if (in_array($position, ['Goalkeeper', 'Defender', 'Midfielder', 'Forward'], true)) {
+        if (in_array($position, array_merge(player_positions(), legacy_player_positions()), true)) {
             $conditions[] = 'position = ?';
             $parameters[] = $position;
         }
