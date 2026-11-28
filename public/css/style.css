@@ -19,7 +19,14 @@ body {
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(244, 247, 245, 0.76), rgba(244, 247, 245, 0.82)),
+        url('../images/stadium.jpg');
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--ink);
     font: 15px/1.55 var(--font-body);
     -webkit-font-smoothing: antialiased;
