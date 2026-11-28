@@ -6,9 +6,10 @@ class AuthController extends Controller {
             verify_csrf();
             $user=(new User())->findByLogin(post('username'));
             $passwordHash = $user['password'] ?? null;
-            if($user && is_string($passwordHash) && password_verify(post_raw('password'),$passwordHash)){
+            if($user && ($user['status'] ?? 'active') === 'active' && is_string($passwordHash) && password_verify(post_raw('password'),$passwordHash)){
                 session_regenerate_id(true);
                 $_SESSION['user']=['id'=>$user['id'],'username'=>$user['username'],'role'=>$user['role']];
+                unset($_SESSION['_csrf']);
                 redirect('index.php?route=dashboard');
             }
             flash('error','Incorrect username or password.');
@@ -36,6 +37,7 @@ class AuthController extends Controller {
                 flash('error', 'Your password could not be updated. Please try again.');
             } else {
                 session_regenerate_id(true);
+                unset($_SESSION['_csrf']);
                 flash('success', 'Password updated successfully.');
                 redirect('index.php?route=dashboard');
             }

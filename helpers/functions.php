@@ -32,7 +32,30 @@ function flash(string $key, ?string $message = null): ?string {
     return $value;
 }
 function require_login(): void {
-    if (empty($_SESSION['user'])) redirect('index.php?route=login');
+    if (empty($_SESSION['user']) || !isset($_SESSION['user']['id']) || !(new User())->isActive((int)$_SESSION['user']['id'])) {
+        unset($_SESSION['user']);
+        flash('error', 'Please sign in with an active account.');
+        redirect('index.php?route=login');
+    }
+}
+function is_manager(): bool {
+    return ($_SESSION['user']['role'] ?? '') === 'manager';
+}
+function require_manager(): void {
+    require_login();
+    if (!is_manager()) {
+        http_response_code(403);
+        exit('You do not have permission to access this page.');
+    }
+}
+function log_activity(string $activity): void {
+    $actor = (string)($_SESSION['user']['username'] ?? 'System');
+    $statement = Database::connection()->prepare('INSERT INTO activity_logs (actor_username, activity) VALUES (?, ?)');
+    $statement->execute([$actor, $activity]);
+}
+function query_string(string $key): string {
+    $value = $_GET[$key] ?? '';
+    return is_string($value) ? trim($value) : '';
 }
 function post(string $key, string $default = ''): string {
     $value = $_POST[$key] ?? $default;

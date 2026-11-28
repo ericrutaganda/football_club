@@ -12,9 +12,10 @@ $routes=[
  'login'=>[AuthController::class,'login'],'logout'=>[AuthController::class,'logout'],
  'account/password'=>[AuthController::class,'changePassword'],
  'dashboard'=>[DashboardController::class,'index'],
+ 'users'=>[UserController::class,'index'],'users/form'=>[UserController::class,'form'],'users/save'=>[UserController::class,'save'],
  'players'=>[PlayerController::class,'index'],'players/form'=>[PlayerController::class,'form'],'players/save'=>[PlayerController::class,'save'],'players/delete'=>[PlayerController::class,'delete'],
  'matches'=>[MatchController::class,'index'],'matches/form'=>[MatchController::class,'form'],'matches/save'=>[MatchController::class,'save'],'matches/delete'=>[MatchController::class,'delete'],
- 'trainings'=>[TrainingController::class,'index'],'trainings/form'=>[TrainingController::class,'form'],'trainings/save'=>[TrainingController::class,'save'],'trainings/delete'=>[TrainingController::class,'delete'],
+ 'trainings'=>[TrainingController::class,'index'],'trainings/form'=>[TrainingController::class,'form'],'trainings/save'=>[TrainingController::class,'save'],'trainings/delete'=>[TrainingController::class,'delete'],'trainings/attendance'=>[TrainingController::class,'attendance'],
  'api/summary'=>[ApiController::class,'summary']
 ];
 if(!is_string($route)||!isset($routes[$route])){http_response_code(404);exit('Page not found.');}

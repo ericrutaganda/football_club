@@ -1,110 +1,81 @@
-# Football Club Management System
+# Online Football Club Management System
 
-A PHP and MySQL application for managing football club players, fixtures, and training sessions.
+**Student:** Rutaganda Eric
+**Registration number:** 224005830
+
+A PHP/MySQL application for managing a single football club. Managers maintain club data and staff accounts; staff can view players, fixtures and training schedules and record training attendance.
+
+## Architecture
+
+The application uses a small MVC-inspired structure. `index.php` routes requests to controllers, controllers validate requests and enforce access rules, models run prepared PDO queries, and views render the interface. Shared session, CSRF, escaping and authorization helpers live in `helpers/functions.php`.
+
+The `users` table stores manager/staff accounts and active status. Players, matches and training sessions are independent club records. Training sessions store focus areas and attendance counts. `activity_logs` records manager/staff actions for the dashboard's recent-activity feed. There are no account-to-player or match-to-training relationships.
 
 ## Requirements
 
-- PHP 8.0 or later with PDO MySQL enabled
+- PHP 8.0+ with PDO MySQL
 - MySQL or MariaDB
-- Apache (XAMPP is supported)
+- Apache (XAMPP supported)
 
-## Setup
+## Installation
 
-1. Copy the complete project folder into the web root (for XAMPP, `C:\xampp\htdocs\football_club`).
-2. Start Apache and MySQL.
-3. Create a database named `football_club`.
-4. Confirm the settings in `config/config.php` match your MySQL server:
+1. Place the project at `C:\xampp\htdocs\football_club`.
+2. Start Apache and MySQL from the XAMPP control panel.
+3. Configure `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS` in `config/config.php`. The database account needs permission to create the database if it does not exist.
+4. Open `http://localhost/football_club/install.php`. The installer creates the configured database when missing, creates or upgrades the tables, migrates existing `admin` roles to `manager`, and creates the initial manager if none exists. Alternatively, create the database manually first if your MySQL account lacks `CREATE DATABASE` permission.
+5. Save the generated initial password displayed by the installer. It is not stored in plain text and is only displayed once. Sign in at `http://localhost/football_club/` and change it.
+6. Optionally import `schema.sql` and `seed.sql` into the database for the schema and sample football records. The seed contains demo players, a match and training session, but no account or password.
+7. Delete or rename `install.php` after setup.
 
-   | Setting | Default |
-   | --- | --- |
-   | `DB_HOST` | `localhost` |
-   | `DB_NAME` | `football_club` |
-   | `DB_USER` | `root` |
-   | `DB_PASS` | empty |
+For an existing installation, run the installer once to migrate the role, account status, training focus/attendance, and activity-log fields. The first upgrade from the earlier schema rotates the initial manager password and displays a generated one-time replacement; later installer runs preserve credentials.
 
-   These are local XAMPP defaults only. Use a dedicated database user and a strong password outside local development.
-5. Import `schema.sql`, then import `seed.sql`, into the `football_club` database using phpMyAdmin or the MySQL command line:
+## Features
 
-   Run these from Command Prompt (or use phpMyAdmin's Import tab):
-
-   ```cmd
-   mysql -u root football_club < schema.sql
-   mysql -u root football_club < seed.sql
-   ```
-
-   Add `-p` after `root` if your MySQL account has a password; the client will prompt for it.
-6. Open `http://localhost/football_club/`.
-
-Alternatively, open `http://localhost/football_club/install.php` to create the tables and initial administrator. The database must already exist. Delete or rename `install.php` after setup.
-
-### Initial administrator
-
-- Username: `Rutaganda Eric`
-- Email: `rutagandaeric22@gmail.com`
-- Password: `123456789`
-
-The seed script inserts the initial account only if its unique username or email is not already present; it does not overwrite existing credentials. Change the password after sign-in. New passwords must be at least 12 characters and no more than 72 bytes.
-
-## Source code
-
-The complete source is included in this project:
-
-- `index.php` — front controller and route table
-- `app/controllers/`, `app/models/`, `app/core/`, and `app/views/` — application code
-- `config/` and `helpers/` — configuration and shared helpers
-- `public/` — CSS and JavaScript assets
-- `schema.sql` and `seed.sql` — database schema and demo data
+- Sign-in by username or email, secure `password_hash()`/`password_verify()` handling, session ID regeneration and CSRF-protected sign-out.
+- Manager-only staff account creation, editing, temporary password reset, and activation/deactivation. Deactivated users are denied login and their active sessions are expired on the next request.
+- Manager-only create, update and delete for players, matches and training sessions. Staff have read-only access to these directories and can record attendance.
+- Player search and position filter; match search and status filter; training and staff search.
+- Match scores/results and scheduled/completed/cancelled status.
+- Dashboard totals, upcoming matches and a recent activity feed.
+- Prepared PDO statements, server-side validation, escaped output and role checks in controllers (not only hidden UI controls).
+- Responsive football-themed interface using the project's local CSS and JavaScript.
 
 ## Routes
 
-| Route | Method | Purpose |
+| Route | Access | Purpose |
 | --- | --- | --- |
-| `index.php?route=login` | GET, POST | Sign in with username or email |
-| `index.php?route=logout` | POST | Sign out |
-| `index.php?route=account/password` | GET, POST | Change password |
-| `index.php?route=dashboard` | GET | Dashboard and upcoming matches |
-| `index.php?route=players` | GET | Player directory |
-| `index.php?route=players/form` | GET | Add or edit a player |
-| `index.php?route=players/save` | POST | Create or update a player |
-| `index.php?route=players/delete` | POST | Delete a player |
-| `index.php?route=matches` | GET | Match schedule and results |
-| `index.php?route=matches/form` | GET | Schedule or edit a match |
-| `index.php?route=matches/save` | POST | Create or update a match |
-| `index.php?route=matches/delete` | POST | Delete a match |
-| `index.php?route=trainings` | GET | Training schedule |
-| `index.php?route=trainings/form` | GET | Create or edit a session |
-| `index.php?route=trainings/save` | POST | Create or update a session |
-| `index.php?route=trainings/delete` | POST | Delete a session |
-| `index.php?route=api/summary` | GET | Authenticated JSON counts |
+| `index.php?route=login` | Public | Sign in |
+| `index.php?route=logout` | Signed in, POST | Sign out |
+| `index.php?route=dashboard` | Signed in | Role-aware dashboard |
+| `index.php?route=account/password` | Signed in | Change own password |
+| `index.php?route=users` | Manager | Search and list staff accounts |
+| `index.php?route=users/form` | Manager | Create/edit staff details and set/reset password |
+| `index.php?route=users/save` | Manager, POST | Save staff account |
+| `index.php?route=players` | Signed in | View, search and filter squad |
+| `index.php?route=players/form` | Manager | Add/edit a player |
+| `index.php?route=players/save` | Manager, POST | Save a player |
+| `index.php?route=players/delete` | Manager, POST | Delete a player |
+| `index.php?route=matches` | Signed in | View, search and filter matches |
+| `index.php?route=matches/form` | Manager | Schedule/edit a match/result |
+| `index.php?route=matches/save` | Manager, POST | Save a match |
+| `index.php?route=matches/delete` | Manager, POST | Delete a match |
+| `index.php?route=trainings` | Signed in | View/search training sessions |
+| `index.php?route=trainings/form` | Manager | Schedule/edit a training session |
+| `index.php?route=trainings/save` | Manager, POST | Save a training session |
+| `index.php?route=trainings/delete` | Manager, POST | Delete a training session |
+| `index.php?route=trainings/attendance` | Signed in, POST | Record training attendance |
+| `index.php?route=api/summary` | Signed in | Read-only JSON record counts |
 
-All write operations require a valid CSRF token. The API response contains `players`, `matches`, and `trainings` counts.
+All state-changing forms require a valid CSRF token. Staff-only restrictions are also checked by the server for every management route.
 
-## Test evidence
+## Validation and testing
 
-Checks run locally against PHP 8.0.28 and the XAMPP application on 2026-11-19:
+Run PHP syntax checks on Windows with XAMPP PHP:
 
-- PHP syntax check passed for all project PHP files.
-- Sign-in succeeded with both the administrator username and email.
-- Dashboard, player, match, training, and password pages rendered successfully.
-- Authenticated API summary returned valid JSON with all three counts.
-- GET logout was rejected with HTTP 405 and left the session signed in; POST logout succeeded.
-- An invalid route returned HTTP 404.
-- Missing CSRF tokens were rejected; valid tokens were accepted.
-- Date/time, score, and record-ID validation helper checks passed.
-- Wrong current password was rejected by the password-change flow.
-- `schema.sql` and `seed.sql` executed successfully in a disposable validation database; rerunning the seed produced no duplicate sample records, and the seeded password hash verified.
+```powershell
+Get-ChildItem -Path . -Recurse -Filter *.php | ForEach-Object { & C:\xampp\php\php.exe -l $_.FullName }
+```
 
-See [TEST_PLAN.md](TEST_PLAN.md) for the manual test cases, expected outcomes, and execution status. CRUD write operations and a successful password change are listed for manual verification; they were not run as part of the checks above.
+See [TEST_PLAN.md](TEST_PLAN.md) for a manual acceptance plan with expected results. CRUD and database migration tests should be run against a disposable database before production use.
 
-## 2–3 minute live demo
-
-Start Apache and MySQL, sign in with the initial account, and use this short walkthrough:
-
-1. **0:00–0:25** — Sign in with the username or email and show the dashboard summary.
-2. **0:25–0:55** — Open Players and show the directory and add-player form.
-3. **0:55–1:25** — Open Matches and show the schedule, scores, statuses, and match form.
-4. **1:25–1:55** — Open Training and show the schedule and session form.
-5. **1:55–2:20** — Open Change password and show the current/new password checks without submitting a change during the demo.
-6. **2:20–2:40** — Show the authenticated JSON summary route, then sign out.
-
-Set `APP_DEBUG` to `true` only for local troubleshooting; it defaults to `false`.
+Set `APP_DEBUG` to `true` only for local troubleshooting; leave it `false` for normal use.
