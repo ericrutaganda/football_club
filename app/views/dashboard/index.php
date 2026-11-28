@@ -16,7 +16,7 @@ $dashboardStats = $isManager
 ?>
 <section class="dashboard-intro">
     <div>
-        <span class="eyebrow"><?= $isManager ? 'MANAGER WORKSPACE' : 'STAFF WORKSPACE' ?></span>
+        <?php if(!$isManager): ?><span class="eyebrow">STAFF WORKSPACE</span><?php endif; ?>
         <h2><?= $isManager ? 'Run the club with clarity' : 'Your team at a glance' ?></h2>
         <p><?= $isManager
             ? 'A clear overview of your squad, staff and upcoming club activity.'
@@ -65,7 +65,7 @@ $dashboardStats = $isManager
     <?php endforeach; ?>
 </section>
 
-<div class="dashboard-columns">
+<div class="dashboard-columns<?= $isManager ? ' dashboard-columns-manager' : '' ?>">
     <section class="panel">
         <div class="panel-head">
             <div><span class="eyebrow">FIXTURES</span><h2>Upcoming matches</h2></div>
@@ -92,23 +92,7 @@ $dashboardStats = $isManager
         <?php endif; ?>
     </section>
 
-    <?php if($isManager): ?>
-        <section class="panel">
-            <div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h2>Club updates</h2></div></div>
-            <?php if(!$activity): ?>
-                <p class="empty">No recent activity to show.</p>
-            <?php else: ?>
-                <div class="activity-list">
-                    <?php foreach($activity as $item): ?>
-                        <div class="activity-item">
-                            <span><?= e($item['activity']) ?><small class="muted"> by <?= e($item['actor_username']) ?></small></span>
-                            <time><?= e(date('d M Y H:i',strtotime($item['created_at']))) ?></time>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-        </section>
-    <?php else: ?>
+    <?php if(!$isManager): ?>
         <section class="panel">
             <div class="panel-head">
                 <div><span class="eyebrow">TEAM DEVELOPMENT</span><h2>Next training sessions</h2></div>

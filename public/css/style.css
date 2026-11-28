@@ -375,6 +375,10 @@ textarea {
     gap: 16px;
 }
 
+.dashboard-columns-manager {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .panel {
     min-width: 0;
     margin-bottom: 20px;
@@ -516,40 +520,6 @@ tbody tr:last-child td {
 
 .muted {
     color: var(--muted);
-}
-
-.activity-list {
-    display: grid;
-}
-
-.activity-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    color: #405047;
-    font-size: 12px;
-}
-
-.activity-item:first-child {
-    padding-top: 2px;
-}
-
-.activity-item:last-child {
-    border-bottom: 0;
-}
-
-.activity-item time {
-    flex: 0 0 auto;
-    color: var(--muted);
-    font-size: 10px;
-    white-space: nowrap;
-}
-
-.activity-item small {
-    display: inline-block;
-    font-size: 10px;
 }
 
 .training-list {
@@ -914,10 +884,6 @@ tbody tr:last-child td {
         grid-column: auto;
     }
 
-    .activity-item {
-        flex-direction: column;
-        gap: 4px;
-    }
 }
 
 @media (max-width: 380px) {
