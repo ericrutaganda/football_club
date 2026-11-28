@@ -32,7 +32,7 @@ For an existing installation, run the installer once to migrate the role, accoun
 ## Features
 
 - Sign-in by username or email, secure `password_hash()`/`password_verify()` handling, session ID regeneration and CSRF-protected sign-out.
-- Manager-only staff account creation, editing, temporary password reset, and activation/deactivation. Deactivated users are denied login and their active sessions are expired on the next request.
+- Manager-only staff account creation, editing, temporary password reset, and activation/deactivation. Positions are chosen from a dropdown; temporary passwords require at least 8 characters with uppercase, lowercase, a number, and a symbol. Delete deactivates the account while preserving its record. Deactivated users are denied login and their active sessions are expired on the next request.
 - Manager-only create, update and delete for players, matches and training sessions. Staff have read-only access to these directories and can record attendance.
 - Player search and position filter; match search and status filter; training and staff search.
 - Match scores/results and scheduled/completed/cancelled status.
@@ -51,6 +51,7 @@ For an existing installation, run the installer once to migrate the role, accoun
 | `index.php?route=users` | Manager | Search and list staff accounts |
 | `index.php?route=users/form` | Manager | Create/edit staff details and set/reset password |
 | `index.php?route=users/save` | Manager, POST | Save staff account |
+| `index.php?route=users/delete` | Manager, POST | Deactivate staff account without deleting its record |
 | `index.php?route=players` | Signed in | View, search and filter squad |
 | `index.php?route=players/form` | Manager | Add/edit a player |
 | `index.php?route=players/save` | Manager, POST | Save a player |

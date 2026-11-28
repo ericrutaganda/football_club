@@ -57,6 +57,29 @@ function query_string(string $key): string {
     $value = $_GET[$key] ?? '';
     return is_string($value) ? trim($value) : '';
 }
+function staff_positions(): array {
+    return [
+        'Head Coach',
+        'Assistant Coach',
+        'Goalkeeper Coach',
+        'Fitness Coach',
+        'Team Manager',
+        'Physiotherapist',
+        'Medical Staff',
+        'Scout',
+        'Analyst',
+        'Kit Manager',
+        'Staff Member'
+    ];
+}
+function valid_temporary_password(string $password): bool {
+    return strlen($password) >= 8
+        && strlen($password) <= 72
+        && preg_match('/[a-z]/', $password) === 1
+        && preg_match('/[A-Z]/', $password) === 1
+        && preg_match('/[0-9]/', $password) === 1
+        && preg_match('/[^A-Za-z0-9]/', $password) === 1;
+}
 function post(string $key, string $default = ''): string {
     $value = $_POST[$key] ?? $default;
     return is_string($value) || is_numeric($value) ? trim((string)$value) : $default;

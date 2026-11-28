@@ -26,6 +26,7 @@ try {
         id INT AUTO_INCREMENT PRIMARY KEY,
         username VARCHAR(100) NOT NULL UNIQUE,
         email VARCHAR(150) NOT NULL UNIQUE,
+        position VARCHAR(100) NULL DEFAULT NULL,
         password VARCHAR(255) NOT NULL,
         role ENUM('manager','staff') NOT NULL DEFAULT 'manager',
         status ENUM('active','inactive') NOT NULL DEFAULT 'active',
@@ -41,6 +42,10 @@ try {
     }
     if (!in_array('status', $userColumns, true)) {
         $pdo->exec("ALTER TABLE users ADD COLUMN status ENUM('active','inactive') NOT NULL DEFAULT 'active'");
+    }
+    if (!in_array('position', $userColumns, true)) {
+        $pdo->exec('ALTER TABLE users ADD COLUMN position VARCHAR(100) NULL DEFAULT NULL');
+        $pdo->exec("UPDATE users SET position = 'Staff Member' WHERE role = 'staff'");
     }
     if (!in_array('password', $userColumns, true)) {
         $pdo->exec('ALTER TABLE users ADD COLUMN password VARCHAR(255) NULL');

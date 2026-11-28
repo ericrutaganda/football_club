@@ -6,8 +6,8 @@ Run against a disposable `football_club` database after installation. Create one
 | --- | --- | --- |
 | 1 | Sign in as manager with username, then sign out and sign in with email. | Both sign-ins succeed; POST sign-out ends the session. |
 | 2 | Submit an incorrect password or sign in as an inactive staff account. | Sign-in is rejected without disclosing whether the username exists. |
-| 3 | As manager, create a staff account with a valid username, email and 12+ character password. | Account appears in Staff Accounts and can sign in. |
-| 4 | Create staff with a duplicate username/email or a password shorter than 12 characters. | Form is rejected with a visible validation message; no account is created. |
+| 3 | As manager, create a staff account with a valid username, email, dropdown position and strong 8+ character temporary password. | Position is saved and displayed; account can sign in with the temporary password. |
+| 4 | Create staff with a duplicate username/email, invalid title, or password lacking uppercase, lowercase, number, symbol, or 8 characters. | Form is rejected with a visible validation message; no account is created. |
 | 5 | Edit a staff username/email, reset its password, then sign in using the new password. | Updated details are saved and the old password no longer works. |
 | 6 | Deactivate a staff account, attempt login, and deactivate an account with an active session. | Login is rejected; the existing session is redirected to login on its next request. |
 | 7 | As staff, open `users`, `players/form`, `matches/form`, and `trainings/form` routes directly. | Manager-only routes return HTTP 403; directory pages remain readable. |
@@ -21,6 +21,7 @@ Run against a disposable `football_club` database after installation. Create one
 | 15 | Open the app at desktop, tablet and mobile viewport widths. | Navigation, forms, alerts, cards and horizontally scrollable tables remain usable. |
 | 16 | Run the installer against an existing database with legacy `admin` roles and no account status column. | Role is migrated to `manager`; status/focus/attendance/activity columns are available; a one-time replacement manager password is generated. |
 | 17 | Run the installer with `DB_NAME` set to a database that does not exist. | Installer creates the database, all application tables and the initial manager with a generated one-time password. |
+| 18 | Use Delete on a staff row and inspect the row in MySQL. | The table shows the account as inactive, login is denied, and the database row remains present. |
 
 ## Automated checks completed in this change
 

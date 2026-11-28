@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
     email VARCHAR(150) NOT NULL UNIQUE,
+    position VARCHAR(100) NULL DEFAULT NULL,
     password VARCHAR(255) NOT NULL,
     role ENUM('manager','staff') NOT NULL DEFAULT 'manager',
     status ENUM('active','inactive') NOT NULL DEFAULT 'active',

@@ -11,7 +11,7 @@ class User {
     }
     public function allAccounts(string $search = ''): array {
         $idColumn = $this->idColumn();
-        $sql = "SELECT {$idColumn} AS id, username, email, role, status, created_at FROM users";
+        $sql = "SELECT {$idColumn} AS id, username, email, position, role, status, created_at FROM users";
         $params = [];
         if ($search !== '') {
             $sql .= ' WHERE username LIKE ? OR email LIKE ?';
@@ -26,7 +26,7 @@ class User {
     }
     public function find(int $id): ?array {
         $idColumn = $this->idColumn();
-        $statement = Database::connection()->prepare("SELECT {$idColumn} AS id, username, email, role, status, created_at FROM users WHERE {$idColumn} = ? AND role = 'staff' LIMIT 1");
+        $statement = Database::connection()->prepare("SELECT {$idColumn} AS id, username, email, position, role, status, created_at FROM users WHERE {$idColumn} = ? AND role = 'staff' LIMIT 1");
         $statement->execute([$id]);
         return $statement->fetch() ?: null;
     }
@@ -48,7 +48,7 @@ class User {
         $statement->execute($params);
         return (int)$statement->fetchColumn() > 0;
     }
-    public function saveStaff(string $username, string $email, ?string $password, string $status, ?int $id = null): void {
+    public function saveStaff(string $username, string $email, string $position, ?string $password, string $status, ?int $id = null): void {
         $db = Database::connection();
         $idColumn = $this->idColumn();
         $passwordColumns = [];
@@ -56,8 +56,8 @@ class User {
         if ($this->hasColumn('password_hash')) $passwordColumns[] = 'password_hash';
         $hash = password_hash((string)$password, PASSWORD_DEFAULT);
         if ($id === null) {
-            $columns = array_merge(['username', 'email'], $passwordColumns, ['role', 'status']);
-            $values = array_merge([$username, $email], array_fill(0, count($passwordColumns), $hash), ['staff', $status]);
+            $columns = array_merge(['username', 'email', 'position'], $passwordColumns, ['role', 'status']);
+            $values = array_merge([$username, $email, $position], array_fill(0, count($passwordColumns), $hash), ['staff', $status]);
             $statement = $db->prepare('INSERT INTO users (' . implode(', ', $columns) . ') VALUES (' . implode(', ', array_fill(0, count($values), '?')) . ')');
             $statement->execute($values);
             return;
@@ -66,12 +66,18 @@ class User {
             $assignments = array_map(function (string $column): string {
                 return $column . ' = ?';
             }, $passwordColumns);
-            $statement = $db->prepare("UPDATE users SET username = ?, email = ?, " . implode(', ', $assignments) . ", status = ? WHERE {$idColumn} = ? AND role = 'staff'");
-            $statement->execute(array_merge([$username, $email], array_fill(0, count($passwordColumns), $hash), [$status, $id]));
+            $statement = $db->prepare("UPDATE users SET username = ?, email = ?, position = ?, " . implode(', ', $assignments) . ", status = ? WHERE {$idColumn} = ? AND role = 'staff'");
+            $statement->execute(array_merge([$username, $email, $position], array_fill(0, count($passwordColumns), $hash), [$status, $id]));
         } else {
-            $statement = $db->prepare("UPDATE users SET username = ?, email = ?, status = ? WHERE {$idColumn} = ? AND role = 'staff'");
-            $statement->execute([$username, $email, $status, $id]);
+            $statement = $db->prepare("UPDATE users SET username = ?, email = ?, position = ?, status = ? WHERE {$idColumn} = ? AND role = 'staff'");
+            $statement->execute([$username, $email, $position, $status, $id]);
         }
+    }
+    public function deactivateStaff(int $id): bool {
+        $idColumn = $this->idColumn();
+        $statement = Database::connection()->prepare("UPDATE users SET status = 'inactive' WHERE {$idColumn} = ? AND role = 'staff' AND status = 'active'");
+        $statement->execute([$id]);
+        return $statement->rowCount() === 1;
     }
     public function passwordHashById(int $id): ?string {
         $idColumn = $this->idColumn();
@@ -96,7 +102,7 @@ class User {
         return $s->rowCount() === 1;
     }
     public function create(string $username, string $email, string $password): void {
-        $this->saveStaff($username, $email, $password, 'active');
+        $this->saveStaff($username, $email, 'Staff Member', $password, 'active');
     }
 
     private function idColumn(): string {
